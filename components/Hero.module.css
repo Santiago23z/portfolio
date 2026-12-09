@@ -1,0 +1,71 @@
+.hero { position: relative; display: grid; gap: 3rem; padding-block: 3rem 5rem; align-items: center; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; } }
+
+/* Subtle dot grid behind the hero, fading out toward the edges. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -2rem;
+  z-index: -1;
+  background-image: radial-gradient(circle, var(--rule) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 65% 65% at center, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 65% 65% at center, black, transparent);
+}
+
+.title { font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; max-width: 24ch; }
+
+/* Above-the-fold entrance: plain CSS keyframes (animation-fill-mode: both),
+   not IntersectionObserver-driven like Reveal. They key off html.js (set
+   synchronously before paint, see the root layout) so without JS nothing
+   ever animates and the headline/lead/ctas/collage are visible immediately
+   instead of waiting on hydration + an observer callback. */
+.titleWords { display: inline; }
+.word { display: inline-block; }
+@keyframes heroWordIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+:global(.js) .word { animation: heroWordIn 400ms cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .word { opacity: 1 !important; transform: none !important; animation: none !important; } }
+
+.lead { font-size: var(--step-1); color: var(--muted); margin-top: 1.25rem; max-width: 40ch; }
+.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+:global(.js) .lead,
+:global(.js) .ctas,
+:global(.js) .shotWrap {
+  animation: heroIn 700ms cubic-bezier(.2,.7,.2,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lead, .ctas, .shotWrap { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+.primary, .secondary {
+  text-decoration: none; border-radius: var(--radius-btn); padding: 0.8rem 1.4rem; font-weight: 600;
+  min-height: 44px; display: inline-flex; align-items: center; transition: background-color 150ms ease, border-color 150ms ease;
+}
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover { background: var(--ink-hover); }
+.secondary { border: 1px solid var(--rule); }
+.secondary:hover { border-color: var(--ink); }
+
+/* Collage of project screenshots, light frame with the shared image shadow. */
+.collage { position: relative; width: 100%; aspect-ratio: 5 / 4; max-width: 360px; margin-inline: auto; }
+.shotWrap { position: absolute; }
+.shotImg { border-radius: var(--radius-img); border: 1px solid var(--rule); background: var(--surface); box-shadow: var(--shadow); width: 100%; }
+
+/* Infinite, gentle float, desynced per layer. Reacts only to prefers-reduced-motion
+   (disabled globally); the parallax wrapper inside handles pointer tracking. */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float 7s ease-in-out infinite; }
+.floatDelayed { animation: float 6.5s ease-in-out infinite; animation-delay: -2s; }
+.floatMore { animation: float 8s ease-in-out infinite; animation-delay: -4s; }
+
+/* Pointer-driven parallax, written directly via JS (fine-pointer devices only). */
+.parallax { will-change: transform; }
+
+/* Overlapping layers: back (Deal Custody) top right, mid (TouchUp) lower right, front (Ronda phone) left. */
+.shotBack { width: 82%; top: 0; right: 0; z-index: 1; }
+.shotMid { width: 70%; top: 36%; right: 6%; z-index: 2; }
+.shotFront { width: 32%; left: 0; top: 22%; z-index: 3; }
+
+@media (min-width: 900px) {
+  .collage { max-width: none; margin-inline: 0; }
+}

@@ -1,0 +1,48 @@
+:root {
+  /* --muted darkened from #6B7075 to #5F646A: the old value was only 4.46:1 on
+     --surface (and as low as 4.32:1 on --paper under the backdrop's cobalt
+     discs), both below the 4.5:1 AA text threshold. #5F646A measures ≥5.1:1
+     against --surface, --paper, and --paper blended with the discs. */
+  --paper: #FAFAF9; --ink: #111418; --muted: #5F646A; --rule: #E6E6E3; --surface: #F2F2F0; --cobalt: #2B4CFF;
+  --ink-hover: #2a3038;
+  /* Fixed dark backdrop (Ronda phone screenshots): decorative, not text, so it
+     must not invert when the theme does. Never overridden below. */
+  --stage: #111418;
+  --shadow: 0 1px 2px rgb(17 20 24 / .04), 0 12px 32px rgb(17 20 24 / .08);
+  --radius-img: 10px; --radius-btn: 999px;
+  --step--1: 0.8125rem; --step-0: 1rem; --step-1: 1.125rem; --step-2: 1.75rem;
+  --step-3: 2.25rem; --step-4: clamp(2rem, 3.6vw, 3.25rem);
+  --space: 1.5rem; --measure: 68ch; --page: 72rem; --sidebar-w: 220px;
+  color-scheme: light;
+}
+/* Set by the inline script in the root layout, before paint, from localStorage
+   or (by default) prefers-color-scheme. See the "theme-init" Script. */
+:root[data-theme='dark'] {
+  --paper: #0F1113; --ink: #ECEDEE; --muted: #9BA1A6; --rule: #26292D; --surface: #17191C; --cobalt: #7B93FF;
+  --ink-hover: #D7D9DC;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px rgb(0 0 0 / .5);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-size: var(--step-0); line-height: 1.6; }
+@media (min-width: 1024px) {
+  html { scroll-padding-top: 2rem; }
+  body { padding-left: var(--sidebar-w); }
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--space); }
+
+/* Shared text-link style: underline grows from the left on hover/focus. */
+.underline-grow { position: relative; text-decoration: none; }
+.underline-grow::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform 250ms ease;
+}
+.underline-grow:hover::after, .underline-grow:focus-visible::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -1,0 +1,14 @@
+.track { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 40; pointer-events: none; }
+.bar { height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; will-change: transform; }
+
+/* Vertical rail: hidden under 1024px, where the top bar above is used instead. */
+.rail { display: none; }
+.railBar { height: 100%; width: 100%; background: var(--cobalt); transform: scaleY(0); transform-origin: top; will-change: transform; }
+
+@media (min-width: 1024px) {
+  /* The sidebar's own reading-progress rail replaces the top bar on desktop. */
+  .track { display: none; }
+  .rail { display: block; position: fixed; top: 0; bottom: 0; left: calc(var(--sidebar-w) - 2px); width: 2px; z-index: 21; pointer-events: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { .track, .rail { display: none; } }

@@ -1,0 +1,28 @@
+/* Icon-only toggle, same 44px footprint as the header's menu/close buttons.
+   Which icon shows is driven by the [data-theme] attribute on <html> (set
+   before paint by the inline script), not by React state, so there is never
+   a mismatched icon to flash on hydration. */
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 150ms ease;
+}
+.toggle:hover { background: var(--surface); }
+
+.sun, .moon {
+  position: absolute;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.sun { opacity: 1; transform: rotate(0deg) scale(1); }
+.moon { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+:global([data-theme='dark']) .sun { opacity: 0; transform: rotate(90deg) scale(0.6); }
+:global([data-theme='dark']) .moon { opacity: 1; transform: rotate(0deg) scale(1); }

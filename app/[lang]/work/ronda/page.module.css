@@ -1,0 +1,14 @@
+.page { padding-block: 2rem 5rem; }
+.back { color: var(--muted); }
+.title { font-size: var(--step-4); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; margin-top: 2rem; max-width: 20ch; }
+.lead { font-size: var(--step-1); color: var(--muted); margin-top: 1rem; max-width: 50ch; }
+.section { margin-top: 3.5rem; }
+.h2 { font-size: var(--step-2); font-weight: 600; }
+.p { margin-top: 1rem; max-width: var(--measure); }
+/* --stage stays a fixed dark backdrop in both themes: it frames light phone
+   screenshots and must not invert to a near-white background in dark mode. */
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-top: 2rem; background: var(--stage); padding: 1rem; border-radius: 14px; max-width: 48rem; }
+.shots img, .wide { border-radius: var(--radius-img); }
+.wide { margin-top: 2rem; }
+.stack { color: var(--muted); margin-top: 3rem; }
+.repo { display: inline-block; margin-top: 1rem; font-weight: 600; color: var(--cobalt); text-underline-offset: 5px; }

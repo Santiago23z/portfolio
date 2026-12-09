@@ -1,0 +1,81 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: inherit;
+}
+.dialog:not([open]) { display: none; }
+.dialog::backdrop { background: rgb(17 20 24 / .55); }
+.dialog[open]::backdrop { animation: backdropIn 250ms ease-out; }
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(560px, 100vw);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+/* Detail panel slides in from the right (from the bottom on narrow screens). */
+.dialog[open] .panel { animation: slideInRight 320ms cubic-bezier(.2,.7,.2,1); }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 2rem var(--space) 1.5rem; background: var(--surface); border-bottom: 1px solid var(--rule); }
+.title { font-size: var(--step-2); font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+/* See Projects.module.css: a thin ring keeps near-black brand dots (e.g. Deal
+   Custody) visible against the dark theme's near-black surfaces. */
+:global([data-theme='dark']) .dot { box-shadow: 0 0 0 1px var(--rule); }
+.close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease;
+}
+.close:hover { background: var(--paper); }
+
+.body { padding: 1.5rem var(--space) 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.detail { max-width: var(--measure); }
+.field strong { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+
+.shots { display: flex; flex-direction: column; gap: 0.75rem; }
+.toggle { display: flex; gap: 0.5rem; }
+.toggle button {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-btn);
+  padding: 0.5rem 1.1rem;
+  min-height: 44px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  transition: background-color 150ms ease;
+}
+.toggle button:hover { background: var(--surface); }
+.toggle button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.shotImg { border-radius: var(--radius-img); width: 100%; height: auto; border: 1px solid var(--rule); }
+
+.visit { display: inline-flex; align-items: center; min-height: 44px; color: var(--cobalt); font-weight: 600; }
+
+@media (max-width: 699px) {
+  .panel { top: auto; bottom: 0; left: 0; right: 0; width: 100%; height: auto; max-height: 90vh; border-radius: 18px 18px 0 0; }
+  .dialog[open] .panel { animation: slideInUp 320ms cubic-bezier(.2,.7,.2,1); }
+}
+@keyframes slideInUp { from { transform: translateY(100%); } to { transform: translateY(0); } }

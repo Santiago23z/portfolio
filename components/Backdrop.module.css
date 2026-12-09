@@ -1,0 +1,26 @@
+.backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.shape { position: absolute; display: block; color: var(--cobalt); will-change: transform; }
+
+.ring { border: 1.5px solid currentColor; border-radius: 50%; opacity: 0.18; }
+.disc { background: currentColor; border-radius: 50%; opacity: 0.06; }
+.square { border: 1.5px solid currentColor; border-radius: 28%; opacity: 0.16; }
+.pill { background: currentColor; border-radius: 999px; opacity: 0.07; }
+
+.a { width: 340px; height: 340px; top: -80px; right: -60px; animation: drift1 38s ease-in-out infinite alternate; }
+.b { width: 260px; height: 260px; top: 38%; right: 12%; animation: drift2 44s ease-in-out infinite alternate; }
+.c { width: 120px; height: 120px; top: 62%; left: 34%; animation: spin 52s linear infinite, drift1 36s ease-in-out infinite alternate; }
+.d { width: 220px; height: 70px; bottom: 8%; right: 4%; animation: drift3 40s ease-in-out infinite alternate; }
+.e { width: 90px; height: 90px; top: 22%; left: 46%; animation: drift3 30s ease-in-out infinite alternate; }
+.f { width: 180px; height: 180px; bottom: -40px; left: 18%; animation: drift2 48s ease-in-out infinite alternate; }
+
+/* Fewer, smaller shapes on narrow screens so text stays clean. */
+@media (max-width: 700px) {
+  .c, .e, .d { display: none; }
+  .a { width: 220px; height: 220px; }
+  .b, .f { width: 160px; height: 160px; }
+}
+
+@keyframes drift1 { to { transform: translate(-60px, 80px) rotate(25deg); } }
+@keyframes drift2 { to { transform: translate(50px, -70px) scale(1.08); } }
+@keyframes drift3 { to { transform: translate(-70px, -40px) rotate(-20deg); } }
+@keyframes spin { to { rotate: 360deg; } }
